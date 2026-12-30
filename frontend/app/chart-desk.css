@@ -1,0 +1,175 @@
+.cd-studies, .cd-values, .cd-workspace {
+  --chart-action: #245ad7;
+  --chart-chosen: #e9f0ff;
+  --chart-green: #007b6a;
+  --chart-red: #bf404e;
+}
+:root[data-theme="dark"] :is(.cd-studies,.cd-values,.cd-workspace) {
+  --chart-action: #9abaff;
+  --chart-chosen: #203761;
+  --chart-green: #45cfb9;
+  --chart-red: #ff8b95;
+}
+.cd-studies {
+  padding: 7px 12px 4px;
+  border-block: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.cd-studies > div, .cd-values, .cd-values > span, .cd-studies label, .cd-studies button {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.cd-studies > div { padding-block: 2px; }
+.cd-studies > div > strong { padding-right: 7px; color: var(--quiet); font-weight: 500; }
+.cd-studies button, .cd-tools > button { border-radius: 4px; color: var(--text); }
+.cd-studies button { min-height: 26px; padding: 4px 7px; }
+.cd-studies button[aria-pressed="true"], .cd-tools > button[aria-pressed="true"] {
+  background: var(--chart-chosen);
+  color: var(--chart-action);
+  font-weight: 650;
+}
+.cd-studies label { color: var(--quiet); gap: 9px; }
+.cd-studies input {
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--line);
+  background: var(--canvas);
+  width: 58px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  color: var(--ink);
+}
+.cd-studies p { min-height: 24px; padding: 4px 0; color: var(--text); }
+.cd-values {
+  font-size: 12px;
+  line-height: 1.6;
+  background: var(--paper);
+  padding: 3px 12px;
+  gap: 5px 16px;
+  font-variant-numeric: tabular-nums;
+}
+.cd-values > span { gap: 7px; cursor: help; }
+.cd-values strong { font-weight: 600; }
+.cd-values small { font-size: 11px; color: var(--quiet); }
+.cd-values > span > span { font-weight: 550; }
+.cd-ohlc.ohlc {
+  font: 12px/1.6 var(--sans);
+  font-variant-numeric: tabular-nums;
+  gap: 2px 12px;
+  background: var(--paper);
+}
+.cd-ohlc.ohlc b { font-weight: 600; color: var(--ink); }
+.cd-workspace {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  isolation: isolate;
+  background: var(--paper);
+}
+.candle-pane .cd-workspace .plot {
+  height: clamp(400px, 51vh, 860px);
+  min-height: 380px;
+}
+.cd-drag, .cd-drag * { cursor: ns-resize !important; }
+.cd-tools {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: 5px;
+  gap: 2px;
+  border-block: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  color: var(--text);
+  background: var(--paper);
+}
+.cd-tools > button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 32px;
+  height: 29px;
+  font-size: 12px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.cd-tools > button[data-tool="take"] { color: var(--chart-green); }
+.cd-tools > button[data-tool="stop"] { color: var(--chart-red); }
+.cd-tools > button[data-tool="stop"], .cd-tools > button[aria-label="撤销上一个标注"] { margin-top: 5px; }
+.cd-tools > button[aria-label="放大 K 线"] { margin-top: auto; }
+.cd-tools > button:disabled { opacity: .45; cursor: default; }
+.cd-tools > button:disabled:hover { background: transparent; }
+.cd-tools > button[aria-pressed="true"]:is([data-tool="stop"],[data-tool="take"]) {
+  outline: 1px solid currentColor;
+  outline-offset: -1px;
+  background: color-mix(in srgb, currentColor 12%, var(--paper));
+}
+.cd-tools > button:focus-visible { outline-offset: 0; }
+.cd-prompt {
+  position: absolute;
+  z-index: 5;
+  top: 8px;
+  left: 52px;
+  max-width: calc(100% - 64px);
+  padding: 6px 10px;
+  border-radius: 4px;
+  color: var(--chart-action);
+  background: var(--chart-chosen);
+  font-size: 12px;
+  pointer-events: none;
+}
+.cd-prompt[role="alert"] { color: var(--warn); pointer-events: auto; }
+.cd-dialog {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  width: 410px;
+  max-height: 65vh;
+  padding: 16px 20px;
+  font-size: 14px;
+  box-shadow: 0 22px 60px #04112930;
+}
+.cd-dialog::backdrop { background: #06173550; }
+.cd-dialog > header, .cd-dialog > div, .cd-dialog footer, .cd-dialog button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cd-dialog > header, .cd-dialog > div { justify-content: space-between; }
+.cd-dialog > div { border-top: 1px solid var(--line); padding-block: 8px; overflow-wrap: anywhere; }
+.cd-dialog > div button { color: var(--chart-red); }
+.cd-dialog small { display: block; color: var(--quiet); font-size: 12px; margin-block: 4px 8px; }
+.cd-dialog input {
+  display: block;
+  width: 100%;
+  margin-block: 12px;
+  padding: 8px;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.cd-dialog footer { justify-content: end; }
+.cd-dialog [type="submit"] { background: var(--chart-chosen); color: var(--chart-action); }
+.cd-dialog [type="submit"]:disabled { opacity: .45; }
+.chart-credit:has(.chart-history) { flex-wrap: wrap; gap: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .cd-studies, .cd-dialog[open], .cd-prompt { animation: cd-enter 150ms ease-out; }
+  .cd-tools > button, .cd-studies button { transition: background-color 110ms, color 110ms; }
+}
+@keyframes cd-enter {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cd-ma { display: inline-flex; gap: 8px; align-items: center; }
+.cd-ma b { font-weight: 600; cursor: help; }
+.chart-design {padding:5px 2px;border-top:1px solid var(--line);margin-top:4px}
+.chart-design summary {cursor:pointer;font-weight:550;color:var(--chart-action)}
+.chart-design form {display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-top:8px}
+.chart-design form select {padding:3px 6px; border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink)}
+.chart-design form input[type=checkbox] {width:auto;margin:0;accent-color:var(--chart-action)}
+.chart-design form input[type=color] {width:42px;height:23px;padding:1px 3px;cursor:pointer}
+.chart-design form input[type=number] {width:50px}
+.chart-design form button[type=submit] {background:var(--chart-chosen);color:var(--chart-action)}

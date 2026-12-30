@@ -1,0 +1,17 @@
+version = "2026-12-19.1"
+
+[freshness_ms]
+tickers = 30000
+mark-price = 30000
+open-interest = 60000
+funding-rate = 180000
+candle1m = 100000
+
+[live_rules]
+minimum_rvol20 = 3.5
+reclaim_rvol20 = 2.0
+reclaim_cooldown_seconds = 180
+minimum_body_atr = 0.65
+maximum_reversal_atr = 2.0
+cooldown_seconds = 600
+aggregation_seconds = 60

@@ -1,0 +1,11 @@
+services:
+  market-worker:
+    networks: [backplane, public-data]
+  feeds:
+    extends:
+      file: compose.yaml
+      service: market-worker
+    command: [python, -m, atlas.subscriptions]
+    networks: [backplane, public-data]
+networks:
+  public-data: {}

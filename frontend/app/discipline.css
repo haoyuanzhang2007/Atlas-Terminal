@@ -1,0 +1,107 @@
+.discipline {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 18px;
+  color: var(--text);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font: 13px/1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.discipline > * { min-width: 0; }
+.discipline :is(.dc-head,.dc-control,.dc-budget>div:first-child,.dc-actions) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.discipline .dc-head { color: var(--accent); }
+.discipline .dc-head h2 { color: var(--ink); margin: 0; font-size: 16px; }
+.discipline .dc-head small { margin-left: auto; }
+.discipline .dc-head small[data-active="true"] { color: var(--up); }
+.discipline :is(p,small) { font-size: 12px; line-height: 1.55; color: var(--quiet); margin: 0; }
+.discipline p[role="alert"] { color: var(--down); }
+.discipline p[role="status"] { text-align: right; margin-top: -6px; }
+.discipline button { border-radius: 5px; padding: 5px 8px; white-space: nowrap; font-size: 13px; }
+.discipline button:disabled { opacity: .55; cursor: default; }
+.discipline .dc-head button { display: grid; place-items: center; padding: 4px; color: var(--quiet); }
+.discipline .dc-control { justify-content: space-between; }
+.discipline .dc-control button { padding: 3px 0; }
+.discipline .dc-control button:hover { background: transparent; color: var(--accent); }
+.discipline .dc-control button:last-child { color: var(--accent); }
+.discipline [role="switch"] { display: flex; align-items: center; gap: 8px; color: var(--ink); }
+.discipline [role="switch"] span {
+  display: block;
+  border-radius: 9px;
+  background: var(--quiet);
+  width: 30px;
+  height: 18px;
+  padding: 3px;
+}
+.discipline [role="switch"] span::before {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: white;
+}
+.discipline [role="switch"][aria-checked="true"] span { background: #2456d6; }
+.discipline [role="switch"][aria-checked="true"] span::before { transform: translateX(12px); }
+.discipline :is(.dc-mode,.dc-fields) {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+  align-items: end;
+}
+.discipline .dc-mode { gap: 3px; padding: 3px; background: var(--soft); border-radius: 7px; }
+.discipline .dc-mode button { color: var(--quiet); }
+.discipline .dc-mode button[aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--accent);
+  box-shadow: 0 1px 3px #13213a15;
+  font-weight: 650;
+}
+.discipline .dc-fields.dc-capital { grid-template-columns: minmax(0,1fr) minmax(88px,.55fr); }
+.discipline label { display: grid; gap: 6px; min-width: 0; font-size: 12px; color: var(--text); }
+.discipline label > span {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  padding: 0 9px;
+  color: var(--quiet);
+  font-size: 12px;
+}
+.discipline label > span:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.discipline input {
+  background: transparent;
+  font-size: 14px;
+  color: var(--ink);
+  flex: 1;
+  padding: 0;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  outline: none;
+  height: 34px;
+}
+.discipline .dc-budget { display: grid; gap: 8px; padding-block: 12px; border-block: 1px solid var(--line); }
+.discipline .dc-budget > div:first-child { justify-content: space-between; flex-wrap: wrap; }
+.discipline .dc-budget strong { font-size: 21px; line-height: 1.25; font-weight: 650; color: var(--ink); overflow-wrap: anywhere; }
+.discipline .dc-budget strong small { margin-left: 5px; font-weight: 500; }
+.discipline .dc-ruler { position: relative; height: 9px; border-radius: 2px; background: var(--soft); overflow: hidden; }
+.discipline .dc-ruler i { display: block; height: 100%; background: var(--accent); }
+.discipline .dc-ruler span { position: absolute; width: 3px; inset-block: 0; background: var(--paper); }
+.discipline .dc-actions > button { min-height: 35px; }
+.discipline .dc-actions > button:last-child { flex: 1; color: white; background: #2456d6; font-weight: 650; }
+.discipline .dc-actions > button:last-child:enabled:hover { background: #1647c6; }
+@media (prefers-reduced-motion: no-preference) {
+  .discipline .dc-ruler i { transition: width .2s ease-out; }
+  .discipline [role="switch"] span::before { transition: transform .17s ease-out; }
+  .discipline .dc-mode button { transition: color .13s ease, background .13s ease; }
+}

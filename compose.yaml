@@ -1,0 +1,56 @@
+name: atlas-${MARKET_MODE:-fixture}
+x-common: &common
+  restart: unless-stopped
+  logging: {driver: json-file, options: {max-size: "10m", max-file: "3"}}
+  networks: [backplane]
+x-app: &app
+  <<: *common
+  image: atlas-terminal:local
+  environment: {MARKET_MODE: "${MARKET_MODE:-fixture}", ATLAS_RELEASE: "${ATLAS_RELEASE:-local}"}
+  secrets: [db_password]
+  depends_on:
+    postgres: {condition: service_healthy}
+    redis: {condition: service_healthy}
+    nats: {condition: service_started}
+services:
+  postgres:
+    <<: *common
+    image: timescale/timescaledb:latest-pg16@sha256:5d7a2f9d9d593315368338aa6054fda37d7707b4a12a912e30dcb7523385e2b4
+    environment: {POSTGRES_USER: atlas, POSTGRES_DB: atlas, POSTGRES_PASSWORD_FILE: /run/secrets/db_password}
+    secrets: [db_password]
+    volumes: [db:/var/lib/postgresql/data, ./backend/schema.sql:/docker-entrypoint-initdb.d/010-schema.sql:ro]
+    healthcheck: {test: [CMD-SHELL, "pg_isready -h 127.0.0.1 -U atlas -d atlas"], interval: 5s, timeout: 3s, retries: 24}
+  redis:
+    <<: *common
+    image: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    command: [redis-server, --maxmemory, 256mb, --maxmemory-policy, allkeys-lru, --save, "", --appendonly, "no"]
+    healthcheck: {test: [CMD, redis-cli, ping], interval: 5s, timeout: 3s, retries: 10}
+  nats:
+    <<: *common
+    image: nats:2.11-alpine@sha256:e4bf19f15fd3218814a4e3c9e0064e1334bd8aa20d5984b9f1a0afd084f8cc00
+    command: [-js, -sd, /data]
+    volumes: [bus:/data]
+  api:
+    <<: *app
+    build: ./backend
+    volumes: [status_buffer:/state, "./local/${MARKET_MODE:-fixture}.json:/app/atlas/instruments.json:ro"]
+  market-worker:
+    <<: *app
+    command: [python, -m, atlas.worker]
+    volumes: [status_buffer:/state:ro, "./local/${MARKET_MODE:-fixture}.json:/app/atlas/instruments.json:ro"]
+  frontend:
+    <<: *common
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    networks: [backplane, entrance]
+    depends_on: [api]
+    ports: ["127.0.0.1:${ATLAS_PORT:-8780}:80"]
+    volumes: [./Caddyfile:/etc/caddy/Caddyfile:ro, ./frontend/out:/srv:ro]
+networks:
+  backplane: {internal: true}
+  entrance: {}
+volumes:
+  db: {}
+  bus: {}
+  status_buffer: {}
+secrets:
+  db_password: {file: "./local/${MARKET_MODE:-fixture}_password"}

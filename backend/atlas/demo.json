@@ -1,0 +1,34 @@
+{
+  "NOVAUSDT": {
+    "name": "星云",
+    "aliases": [
+      "NOVA"
+    ],
+    "featured": true,
+    "group": "演示"
+  },
+  "LUMAUSDT": {
+    "name": "流光",
+    "aliases": [
+      "LUMA"
+    ],
+    "featured": true,
+    "group": "演示"
+  },
+  "ORBITUSDT": {
+    "name": "轨道",
+    "aliases": [
+      "ORBIT"
+    ],
+    "featured": true,
+    "group": "演示"
+  },
+  "VEILUSDT": {
+    "name": "薄雾",
+    "aliases": [
+      "VEIL"
+    ],
+    "featured": true,
+    "group": "演示"
+  }
+}

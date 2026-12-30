@@ -1,0 +1,57 @@
+.news-grades {
+  margin: 12px 0;
+  padding: 12px 14px;
+  background: var(--soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 3px;
+}
+.event-analysis .news-repeated {
+  color: var(--quiet);
+  line-height: 1.65;
+  font-size: 13px;
+  margin: 10px 0;
+}
+.news-repeated a {
+  color: var(--accent);
+  font-weight: 600;
+}
+.news-grades > header,
+.news-grades > div,
+.news-grades > div span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.news-grades > header {
+  justify-content: space-between;
+  font: 600 14px/22px var(--sans);
+  color: var(--accent);
+}
+.news-grades[data-lowered="true"] {
+  border-left-color: var(--warn);
+}
+.news-grades[data-lowered="true"] > header,
+.information-room .wire-links small.review-lower {
+  color: var(--warn);
+  font-weight: 600;
+}
+.news-grades > div {
+  flex-wrap: wrap;
+  color: var(--quiet);
+  margin-top: 7px;
+}
+.news-grades > div span {
+  gap: 6px;
+  font-size: 13px;
+}
+.news-grades > div span b {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.event-analysis .news-grades p {
+  font-size: 13px;
+  color: var(--quiet);
+  line-height: 1.6;
+  margin: 5px 0 0;
+}

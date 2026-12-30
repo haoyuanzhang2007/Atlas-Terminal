@@ -1,0 +1,54 @@
+.wt-list-all,
+.library-filters .wt-return {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--accent);
+  border: 0;
+  background: none;
+  margin: 6px 0 0;
+  padding: 4px 0;
+  text-align: left;
+}
+.wire-detail .wt-list-all:hover,
+.library-filters .wt-return:hover {
+  text-decoration: underline;
+}
+.wire-detail .wt-legend button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: transparent;
+  padding: 7px 9px;
+  border-radius: 5px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.wire-detail .wt-legend button:disabled {
+  color: var(--quiet);
+  cursor: default;
+}
+.wire-detail .wt-legend button:not(:disabled):hover {
+  background: var(--active);
+  border-color: var(--accent);
+}
+.wire-detail .wt-legend button:not(:disabled) b {
+  color: var(--accent);
+}
+.wire-detail .wt-legend {
+  gap: 6px;
+}
+.library-filters .wt-return {
+  margin: 0 0 5px;
+}
+.ni-scope {
+  color: var(--quiet);
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 0 0 6px;
+}

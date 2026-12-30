@@ -1,0 +1,53 @@
+{
+    auto_https off
+    admin off
+}
+:80 {
+    # Keep account, execution, assistant and streaming responses outside this
+    # allowlist. Browser connections traverse a high-latency SSH link.
+    @publicPayload path / /chart/* /events/* /cross/* /risk/* /status/* /_next/static/* /api/v1/market/* /api/v1/events /api/v1/events/* /api/v1/instruments /api/v1/macro /api/v1/cross-asset /api/v1/relationships/automatic /api/v1/status /api/v1/status/*
+    encode @publicPayload zstd gzip
+    @publicBrief path /api/v1/intelligence/brief /api/v1/intelligence/reaction /api/v1/intelligence/traders
+    encode @publicBrief zstd gzip
+    @publicArchive {
+        path /api/v1/intelligence/stream
+        query view=all
+    }
+    encode @publicArchive zstd gzip
+    @immutable path /_next/static/*
+    header @immutable Cache-Control "public, max-age=31536000, immutable"
+    @shell path / /index.html /status/ /risk/ /cross/ /events/ /chart/ */index.html
+    header @shell Cache-Control "no-cache"
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy same-origin
+        Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    }
+    @retired path /replay /replay/ /replay/index.html
+    redir @retired /risk/ 308
+    handle /ping {
+        respond "ok"
+    }
+    @foreignBrowser {
+        not host localhost 127.0.0.1 [::1]
+    }
+    handle @foreignBrowser {
+        respond 403
+    }
+    handle /api/execution/* {
+        respond 403
+    }
+    @backend {
+        path /api/* /ws /health/*
+        not path /api/execution/*
+    }
+    handle @backend {
+        header Cache-Control no-store
+        reverse_proxy api:8000
+    }
+    handle {
+        root * /srv
+        file_server
+    }
+}

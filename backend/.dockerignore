@@ -1,0 +1,6 @@
+*
+!atlas/
+!atlas/*.py
+!atlas/market.toml
+!atlas/demo.json
+!requirements.txt

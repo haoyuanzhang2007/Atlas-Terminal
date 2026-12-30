@@ -1,0 +1,5 @@
+services:
+  feeds:
+    secrets: [x_bearer_token]
+secrets:
+  x_bearer_token: {file: ./local/x_bearer_token}

@@ -1,0 +1,70 @@
+.xr-list {
+  margin: 12px 0;
+  border-block: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.xr-list > section {
+  padding: 8px 0;
+}
+.xr-list > section + section {
+  border-top: 1px dashed var(--line);
+}
+.xr-heading,
+.xr-item,
+.xr-item button {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.xr-heading {
+  flex-wrap: wrap;
+  padding-bottom: 4px;
+  gap: 2px 10px;
+  color: var(--ink);
+}
+.xr-heading small {
+  color: var(--quiet);
+  font-size: 11px;
+}
+.xr-list .xr-item button {
+  text-align: left;
+  padding: 5px 8px;
+  min-width: 0;
+  border-radius: 4px;
+  background: transparent;
+  font-size: 12px;
+  color: var(--accent);
+}
+.xr-item button:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.xr-item b {
+  min-width: 46px;
+  flex-shrink: 0;
+}
+.xr-item span {
+  color: var(--text);
+  overflow-wrap: anywhere;
+  white-space: normal;
+  line-height: 1.45;
+}
+.xr-item button:last-child {
+  white-space: nowrap;
+  gap: 3px;
+  align-items: center;
+  flex-shrink: 0;
+}
+.xr-list .xr-item button[aria-pressed="true"] {
+  background: var(--active);
+}
+.xr-list .xr-item button:hover {
+  background: var(--soft);
+}
+.xr-list [data-type="inferred"] .xr-heading b {
+  color: var(--quiet);
+}
+.xr-list [data-type="inferred"] .xr-item span {
+  color: var(--quiet);
+}

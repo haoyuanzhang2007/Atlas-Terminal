@@ -1,0 +1,150 @@
+.cx-pane {
+  --post: #644cbb;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  min-width: 0;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+:root[data-theme="dark"] .cx-pane {
+  --post: #c5afff;
+}
+.cx-toggle,
+.cx-nav {
+  display: flex;
+  gap: 5px 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 6px 12px;
+  min-height: 31px;
+}
+.cx-pane button {
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  border: 0;
+  background: none;
+}
+.cx-pane button:hover,
+.cx-nav button[aria-pressed="true"] {
+  background: var(--soft);
+  color: var(--accent);
+}
+.cx-pane button:focus-visible {
+  outline-offset: -2px;
+}
+.cx-toggle {
+  width: 100%;
+}
+.cx-toggle svg:first-child {
+  margin-right: -6px;
+  color: var(--accent);
+}
+.cx-toggle svg:last-child {
+  margin-left: auto;
+  color: var(--quiet);
+}
+.cx-toggle time,
+.cx-nav small,
+.cx-results time,
+.cx-results small,
+.cx-results p {
+  color: var(--quiet);
+}
+.cx-toggle time {
+  font-size: 11px;
+}
+.cx-toggle em {
+  font-style: normal;
+  font-size: 11px;
+}
+.cx-toggle strong,
+.cx-toggle em,
+.cx-result [data-important="true"] {
+  color: var(--warn);
+}
+.cx-x,
+.cx-result[data-kind="x"] b {
+  color: var(--post);
+  font-weight: 620;
+}
+.cx-archive {
+  border-bottom: 1px solid var(--line);
+}
+.cx-nav {
+  gap: 3px 6px;
+  border-bottom: 1px solid var(--line);
+  padding-top: 3px;
+}
+.cx-nav button {
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+.cx-nav small {
+  margin-left: auto;
+  font-size: 11px;
+}
+.cx-results {
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: clamp(130px, 22vh, 248px);
+}
+.cx-results p {
+  margin: 0;
+  padding: 12px 14px;
+}
+.cx-results .cx-result {
+  width: 100%;
+  display: grid;
+  gap: 4px 10px;
+  grid-template-columns: 100px minmax(74px, 15%) minmax(116px, 1fr) 94px;
+  line-height: 1.5;
+  align-items: baseline;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.cx-result:last-of-type {
+  border-bottom: 0;
+}
+.cx-result time {
+  font-size: 11px;
+}
+.cx-result b,
+.cx-result span {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+.cx-result small {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  font-size: 11px;
+}
+.cx-result[data-kind="signal"] b {
+  color: var(--quiet);
+}
+.cx-context {
+  display: inline-block;
+  margin: 4px 16px 4px 0;
+  font-weight: 600;
+  color: var(--accent);
+}
+.marker-detail .cx-basis {
+  background: var(--soft);
+  padding: 6px 8px;
+}
+.marker-detail {
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+.marker-detail header {
+  position: sticky;
+  top: -12px;
+  background: var(--paper);
+  padding-block: 6px;
+  margin-top: -6px;
+}
